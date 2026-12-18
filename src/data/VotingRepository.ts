@@ -12,6 +12,11 @@ export interface VotingRepository {
   submitBallot(ballot: Ballot): Promise<void>
   /** Apuração. Só é liberada pelo servidor depois do prazo. */
   getResults(): Promise<VoteTally[]>
+  /**
+   * Esquece a identidade deste navegador, permitindo votar de novo.
+   * Usado só pelo painel de testes (em desenvolvimento).
+   */
+  resetVoter(): Promise<void>
 }
 
 export type VotingErrorCode =

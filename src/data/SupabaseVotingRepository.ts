@@ -43,6 +43,11 @@ export class SupabaseVotingRepository implements VotingRepository {
     }))
   }
 
+  async resetVoter(): Promise<void> {
+    // Sai da sessão anônima: o próximo voto cria um novo usuário.
+    await this.client.auth.signOut({ scope: 'local' })
+  }
+
   /** Login anônimo e invisível: dá um id estável a este navegador. */
   private async ensureSession(): Promise<void> {
     const { data } = await this.client.auth.getSession()
