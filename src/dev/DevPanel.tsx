@@ -39,6 +39,7 @@ const SHORTCUTS: { label: string; to: string }[] = [
   { label: 'Revisão', to: '/revisao' },
   { label: 'Obrigado', to: '/obrigado' },
   { label: 'Vencedores', to: '/vencedores' },
+  { label: 'Telão', to: '/vencedores?modo=telao' },
 ]
 
 const localRepo = votingRepository instanceof LocalVotingRepository ? votingRepository : null
