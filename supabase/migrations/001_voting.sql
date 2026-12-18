@@ -22,7 +22,7 @@ create or replace function public.expected_categories()
 returns int
 language sql
 immutable
-as $$ select 15 $$;
+as $$ select 12 $$;
 
 -- ---------- Tabela ----------
 create table if not exists public.votes (

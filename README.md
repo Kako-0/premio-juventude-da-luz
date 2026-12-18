@@ -9,8 +9,8 @@ apresentação.
 ## Como rodar
 
 ```bash
-npm install
-npm run dev
+yarn install
+yarn dev
 ```
 
 Sem `.env.local`, o app roda em **modo local de teste**: os votos ficam só no navegador.

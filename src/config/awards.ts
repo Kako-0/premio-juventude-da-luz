@@ -12,39 +12,83 @@ import type { AwardsConfig, Category, Person } from '../domain/types'
  *   em supabase/migrations/001_voting.sql.
  */
 
-// TODO: substituir pelos indicados reais (mock temporário).
-const people: Person[] = Array.from({ length: 8 }, (_, i) => ({
-  id: `indicado-${i + 1}`,
-  name: `Indicado ${i + 1}`,
-}))
-
-/** Escolhe 4 indicados mock diferentes por categoria, só para visualizar. */
-const mockNominees = (seed: number) =>
-  [0, 1, 2, 3].map((offset) => people[(seed + offset * 2) % people.length].id)
-
-const titles: [id: string, title: string][] = [
-  ['atrasado-oficial', 'O atrasado oficial do ano'],
-  ['voz-da-juventude', 'A voz da juventude'],
-  ['pergunta-inesperada', 'A pergunta que ninguém esperava'],
-  ['filosofo', 'O filósofo do grupo'],
-  ['risada-contagiante', 'A risada mais contagiante'],
-  ['sumido-que-volta', 'O sumido que sempre volta'],
-  ['mais-participativo', 'O mais participativo'],
-  ['conversas-paralelas', 'O dono das conversas paralelas'],
-  ['coracao-acolhedor', 'O coração acolhedor'],
-  ['espirito-de-lideranca', 'O espírito de liderança'],
-  ['futuro-coordenador', 'O mais provável de virar coordenador'],
-  ['energia-que-ilumina', 'A energia que ilumina o grupo'],
-  ['rei-rainha-dos-debates', 'O rei/rainha dos debates'],
-  ['faz-todo-mundo-rir', 'O mais provável de fazer todo mundo rir'],
-  ['revelacao-do-ano', 'Revelação do ano'],
+const people: Person[] = [
+  { id: 'cesar', name: 'César' },
+  { id: 'davi', name: 'Davi' },
+  { id: 'emilly', name: 'Emilly' },
+  { id: 'igor', name: 'Igor' },
+  { id: 'isabela', name: 'Isabela' },
+  { id: 'isabelle', name: 'Isabelle' },
+  { id: 'julio', name: 'Júlio' },
+  { id: 'kayro', name: 'Kayro' },
+  { id: 'leni', name: 'Leni' },
+  { id: 'marcos', name: 'Marcos' },
+  { id: 'marina', name: 'Marina' },
+  { id: 'pedro', name: 'Pedro' },
 ]
 
-const categories: Category[] = titles.map(([id, title], i) => ({
-  id,
-  title,
-  nomineeIds: mockNominees(i),
-}))
+const categories: Category[] = [
+  {
+    id: 'atrasado-oficial',
+    title: 'O atrasado oficial do ano',
+    nomineeIds: ['isabela', 'julio', 'isabelle'],
+  },
+  {
+    id: 'voz-da-juventude',
+    title: 'A voz da juventude',
+    nomineeIds: ['leni', 'marina', 'kayro'],
+  },
+  {
+    id: 'pergunta-inesperada',
+    title: 'A pergunta que ninguém esperava',
+    nomineeIds: ['kayro', 'davi', 'cesar'],
+  },
+  {
+    id: 'filosofo',
+    title: 'O filósofo do grupo',
+    nomineeIds: ['leni', 'marina', 'julio'],
+  },
+  {
+    id: 'risada-contagiante',
+    title: 'A risada mais contagiante',
+    nomineeIds: ['isabelle', 'cesar', 'marina'],
+  },
+  {
+    id: 'sumido-que-volta',
+    title: 'O sumido que sempre volta',
+    nomineeIds: ['pedro', 'emilly', 'marcos'],
+  },
+  {
+    id: 'mais-participativo',
+    title: 'O mais participativo',
+    nomineeIds: ['pedro', 'cesar', 'davi'],
+  },
+  {
+    id: 'coracao-acolhedor',
+    title: 'O coração acolhedor',
+    nomineeIds: ['leni', 'julio', 'isabelle'],
+  },
+  {
+    id: 'espirito-de-lideranca',
+    title: 'O espírito de liderança',
+    nomineeIds: ['marina', 'julio', 'igor'],
+  },
+  {
+    id: 'energia-que-ilumina',
+    title: 'A energia que ilumina o grupo',
+    nomineeIds: ['leni', 'marina', 'julio'],
+  },
+  {
+    id: 'comediante',
+    title: 'O comediante',
+    nomineeIds: ['isabelle', 'kayro', 'pedro'],
+  },
+  {
+    id: 'revelacao-do-ano',
+    title: 'Revelação do ano',
+    nomineeIds: ['igor', 'emilly', 'isabela', 'cesar', 'davi'],
+  },
+]
 
 export const awards: AwardsConfig = {
   eventName: 'Prêmio Juventude Espírita da Luz',
