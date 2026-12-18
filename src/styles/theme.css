@@ -1,22 +1,28 @@
 /*
- * TEMA — troque aqui as cores pelas da logo da Juventude Espírita.
+ * TEMA — cores tiradas da logo (src/assets/logo-juventude-da-luz.png).
  * Todo o site (botões, luzes, confete, avatares) usa só estas variáveis.
- * Cores atuais são PROVISÓRIAS.
+ * Fundo creme da arte + teal, laranja, coral e amarelo das pinceladas.
  */
 :root {
-  --color-primary: #3d6bff;    /* cor principal da logo */
-  --color-secondary: #ffc83d;  /* destaque (botões, seleção) */
-  --color-accent: #ff5fa2;     /* terceira cor das luzes */
+  --color-primary: #40a8a9;    /* teal da logo */
+  --color-secondary: #f28c32;  /* laranja da faixa "JUVENTUDE" (botões, seleção) */
+  --color-accent: #f85e5c;     /* coral */
+  --color-highlight: #f7b81d;  /* amarelo */
 
-  --color-bg: #0b1033;         /* fundo do "palco" */
-  --color-bg-deep: #050720;
-  --color-text: #ffffff;
-  --color-muted: rgb(255 255 255 / 0.74);
-  --color-surface: rgb(255 255 255 / 0.08);
-  --color-surface-strong: rgb(255 255 255 / 0.14);
-  --color-border: rgb(255 255 255 / 0.18);
-  --color-on-secondary: #1c1400; /* texto sobre --color-secondary */
-  --color-danger: #ff8a8a;
+  /* Versões escuras para usar como TEXTO sobre o creme (contraste AA). */
+  --color-secondary-ink: #a8520e;
+  --color-primary-ink: #1b7374;
+
+  --color-bg: #fbf6ee;         /* creme da logo */
+  --color-bg-deep: #f6ecdc;    /* creme pêssego */
+  --color-text: #17393b;       /* teal bem escuro, quase preto */
+  --color-muted: rgb(23 57 59 / 0.72);
+  --color-surface: rgb(255 255 255 / 0.62);
+  --color-surface-strong: rgb(255 255 255 / 0.88);
+  --color-border: rgb(23 57 59 / 0.12);
+  --color-on-secondary: #2b1300; /* texto sobre --color-secondary */
+  --color-on-primary: #17393b;   /* texto sobre teal/coral */
+  --color-danger: #b02f2b;
 
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -24,4 +30,6 @@
   --radius-sm: 12px;
   --radius: 20px;
   --radius-lg: 28px;
+
+  color-scheme: light;
 }

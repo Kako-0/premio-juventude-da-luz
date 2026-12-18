@@ -1,4 +1,5 @@
 import type { AwardsConfig, Category, Person } from '../domain/types'
+import logo from '../assets/logo-juventude-da-luz.webp'
 
 /**
  * CONFIGURAÇÃO DA PREMIAÇÃO
@@ -93,8 +94,7 @@ const categories: Category[] = [
 export const awards: AwardsConfig = {
   eventName: 'Prêmio Juventude Espírita da Luz',
   edition: '2026',
-  // TODO: quando a logo chegar: import logo from '../assets/logo.png' e troque por `logo,`
-  logo: undefined,
+  logo,
   // 19/12/2026 às 19h30, horário de Brasília (UTC-3).
   deadline: new Date('2026-12-19T19:30:00-03:00'),
   people,

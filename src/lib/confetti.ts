@@ -3,7 +3,7 @@ import confetti from 'canvas-confetti'
 /** Usa as cores do tema (src/styles/theme.css) no confete. */
 function themeColors(): string[] {
   const style = getComputedStyle(document.documentElement)
-  return ['--color-primary', '--color-secondary', '--color-accent', '--color-text']
+  return ['--color-primary', '--color-secondary', '--color-accent', '--color-highlight']
     .map((v) => style.getPropertyValue(v).trim())
     .filter(Boolean)
 }

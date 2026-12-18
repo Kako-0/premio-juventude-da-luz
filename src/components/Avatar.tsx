@@ -1,7 +1,7 @@
 import type { Person } from '../domain/types'
 import { initials } from '../lib/format'
 
-const TONES = ['primary', 'secondary', 'accent'] as const
+const TONES = ['primary', 'secondary', 'accent', 'highlight'] as const
 
 function toneFor(id: string) {
   let hash = 0
