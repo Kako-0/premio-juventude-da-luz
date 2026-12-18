@@ -30,3 +30,7 @@ dist-ssr
 
 # Yarn
 .pnp.*
+
+# Fotos originais dos indicados (não versionar)
+src/assets/people-original/*
+!src/assets/people-original/.gitkeep
