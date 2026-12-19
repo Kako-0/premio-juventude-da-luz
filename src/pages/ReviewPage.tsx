@@ -5,6 +5,7 @@ import { Avatar } from '../components/Avatar'
 import { Page } from '../components/Page'
 import { awards, getPerson } from '../config/awards'
 import { VotingError, votingErrorMessages, votingRepository } from '../data'
+import { useIsClosed } from '../hooks/useCountdown'
 import { useVoting } from '../state/voting-context'
 
 type Status = 'idle' | 'sending' | 'done'
@@ -14,10 +15,11 @@ export function ReviewPage() {
   const navigate = useNavigate()
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState<string | null>(null)
+  const closed = useIsClosed(awards.deadline)
 
   // Depois do envio a tela ainda anima a saída: não redirecionar nesse meio-tempo.
   if (status !== 'done') {
-    if (hasVoted) return <Navigate to="/" replace />
+    if (hasVoted || closed) return <Navigate to="/" replace />
     if (!isComplete) return <Navigate to={`/votar/${firstMissingIndex + 1}`} replace />
   }
 
@@ -32,7 +34,9 @@ export function ReviewPage() {
     setStatus('sending')
     setError(null)
     try {
-      await votingRepository.submitBallot(ballot)
+      // Só as categorias atuais: chaves antigas no sessionStorage fariam o servidor recusar.
+      const payload = Object.fromEntries(awards.categories.map((c) => [c.id, ballot[c.id]]))
+      await votingRepository.submitBallot(payload)
       finish(false)
     } catch (e) {
       const code = e instanceof VotingError ? e.code : 'UNKNOWN'

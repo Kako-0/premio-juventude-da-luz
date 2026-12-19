@@ -7,9 +7,16 @@ import { VotingContext, type VotingState } from './voting-context'
 const BALLOT_KEY = 'jel:ballot'
 const VOTED_KEY = 'jel:voted'
 
+/** Lê a cédula da aba, descartando categorias ou indicados que não existem mais. */
 function readBallot(): Ballot {
   try {
-    return JSON.parse(sessionStorage.getItem(BALLOT_KEY) ?? '{}') as Ballot
+    const saved = JSON.parse(sessionStorage.getItem(BALLOT_KEY) ?? '{}') as Ballot
+    const ballot: Ballot = {}
+    for (const c of awards.categories) {
+      const nomineeId = saved?.[c.id]
+      if (typeof nomineeId === 'string' && c.nomineeIds.includes(nomineeId)) ballot[c.id] = nomineeId
+    }
+    return ballot
   } catch {
     return {}
   }

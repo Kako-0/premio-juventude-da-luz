@@ -72,6 +72,8 @@ export function WinnerPresentation({ results, mode }: { results: CategoryResult[
     if (!telao) return
     function onKey(e: KeyboardEvent) {
       if (e.altKey || e.ctrlKey || e.metaKey) return
+      // Botão focado (ex.: depois de clicar em "Avançar"): o próprio clique já trata espaço/Enter.
+      if ((e.key === ' ' || e.key === 'Enter') && (e.target as HTMLElement).closest('button, a')) return
       if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) {
         e.preventDefault()
         next()

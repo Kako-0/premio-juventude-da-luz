@@ -29,8 +29,20 @@ export class SupabaseVotingRepository implements VotingRepository {
 
   async submitBallot(ballot: Ballot): Promise<void> {
     await this.ensureSession()
-    const { error } = await this.client.rpc('cast_ballot', { p_votes: ballot })
-    if (error) throw toVotingError(error)
+    let { error } = await this.client.rpc('cast_ballot', { p_votes: ballot })
+
+    // Sessão guardada no navegador, mas o usuário anônimo não existe mais no
+    // banco (ex.: apagado na limpeza dos votos de teste). Recomeça com outro.
+    if (error && isStaleSession(error)) {
+      await this.client.auth.signOut({ scope: 'local' })
+      await this.ensureSession()
+      ;({ error } = await this.client.rpc('cast_ballot', { p_votes: ballot }))
+    }
+
+    if (error) {
+      console.error('cast_ballot falhou:', error)
+      throw toVotingError(error)
+    }
   }
 
   async getResults(): Promise<VoteTally[]> {
@@ -66,6 +78,15 @@ const SERVER_CODES: VotingErrorCode[] = [
 
 function isNetwork(message: string) {
   return /fetch|network|load failed/i.test(message)
+}
+
+function isStaleSession(error: { message: string; code?: string }) {
+  return (
+    error.code === '23503' || // foreign key: voter_id sem usuário em auth.users
+    error.code === 'PGRST301' ||
+    error.code === 'PGRST302' ||
+    /NOT_AUTHENTICATED|foreign key|JWT/i.test(error.message)
+  )
 }
 
 function toVotingError(error: { message: string }): VotingError {
