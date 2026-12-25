@@ -1,43 +1,43 @@
 import type { AwardsConfig, Category, Person } from '../domain/types'
 import logo from '../assets/logo-juventude-da-luz.webp'
-import cesarPhoto from '../assets/people/cesar.png'
-import daviPhoto from '../assets/people/davi.png'
-import igorPhoto from '../assets/people/igor.png'
-import isabelaPhoto from '../assets/people/isabela.png'
-import isabellePhoto from '../assets/people/isabelle.png'
-import julioPhoto from '../assets/people/julio.png'
-import kayroPhoto from '../assets/people/kayro.png'
-import leniPhoto from '../assets/people/leni.png'
-import marcosPhoto from '../assets/people/marcos.png'
-import marinaPhoto from '../assets/people/marina.png'
-import pedroPhoto from '../assets/people/pedro.png'
+
+/**
+ * Fotos dos indicados: opcionais e fora do git (src/assets/people/ está no .gitignore).
+ * Se existir src/assets/people/<id>.png, ela é usada; senão o card mostra as iniciais.
+ */
+const photos = import.meta.glob<string>('../assets/people/*.png', {
+  eager: true,
+  import: 'default',
+})
+
+function photoOf(id: string): string | undefined {
+  return photos[`../assets/people/${id}.png`]
+}
 
 /**
  * CONFIGURAÇÃO DA PREMIAÇÃO
  *
  * - Para trocar os indicados, edite `people` e os `nomineeIds` de cada categoria.
  * - Os `id` são o que fica gravado no banco: NÃO mude um id depois que a votação abrir.
- * - Fotos: imagem quadrada (1:1, ex.: 256×256) em src/assets/people/<id>.png
- *   e importe aqui, ex.:
- *     import joanaPhoto from '../assets/people/joana.png'
- *     { id: 'joana', name: 'Joana', photo: joanaPhoto }
+ * - Fotos: imagem quadrada (1:1, ex.: 256×256) em src/assets/people/<id>.png.
+ *   Ela é carregada sozinha pelo id; sem foto, aparecem as iniciais.
  * - Se mudar a quantidade de categorias, atualize também `expected_categories()`
  *   em supabase/migrations/001_voting.sql.
  */
 
 const people: Person[] = [
-  { id: 'cesar', name: 'César', photo: cesarPhoto },
-  { id: 'davi', name: 'Davi', photo: daviPhoto },
-  { id: 'emilly', name: 'Emilly' },
-  { id: 'igor', name: 'Igor', photo: igorPhoto },
-  { id: 'isabela', name: 'Isabela', photo: isabelaPhoto },
-  { id: 'isabelle', name: 'Isabelle', photo: isabellePhoto },
-  { id: 'julio', name: 'Júlio', photo: julioPhoto },
-  { id: 'kayro', name: 'Kayro', photo: kayroPhoto },
-  { id: 'leni', name: 'Leni', photo: leniPhoto },
-  { id: 'marcos', name: 'Marcos', photo: marcosPhoto },
-  { id: 'marina', name: 'Marina', photo: marinaPhoto },
-  { id: 'pedro', name: 'Pedro', photo: pedroPhoto },
+  { id: 'cesar', name: 'César', photo: photoOf('cesar') },
+  { id: 'davi', name: 'Davi', photo: photoOf('davi') },
+  { id: 'emilly', name: 'Emilly', photo: photoOf('emilly') },
+  { id: 'igor', name: 'Igor', photo: photoOf('igor') },
+  { id: 'isabela', name: 'Isabela', photo: photoOf('isabela') },
+  { id: 'isabelle', name: 'Isabelle', photo: photoOf('isabelle') },
+  { id: 'julio', name: 'Júlio', photo: photoOf('julio') },
+  { id: 'kayro', name: 'Kayro', photo: photoOf('kayro') },
+  { id: 'leni', name: 'Leni', photo: photoOf('leni') },
+  { id: 'marcos', name: 'Marcos', photo: photoOf('marcos') },
+  { id: 'marina', name: 'Marina', photo: photoOf('marina') },
+  { id: 'pedro', name: 'Pedro', photo: photoOf('pedro') },
 ]
 
 const categories: Category[] = [

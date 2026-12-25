@@ -1,10 +1,59 @@
+<div align="center">
+
+<img src="src/assets/logo-juventude-da-luz.webp" alt="Logo Juventude da Luz" width="120">
+
 # Prêmio Juventude Espírita da Luz 2026
 
-Site de votação animado, inspirado em programas de premiação e reality shows. Qualquer pessoa vota
-sem login, uma vez por categoria, até o prazo. Depois disso, o resultado é revelado numa
-apresentação.
+Site de votação animado, inspirado em programas de premiação e reality shows.<br>
+Qualquer pessoa vota sem login, uma vez por categoria, até o prazo. Depois, o resultado é revelado
+numa apresentação, no celular ou no telão.
 
-**Stack:** React 19, TypeScript, Vite, Motion (animações), canvas-confetti, Supabase, GitHub Pages.
+[**Ver o site**](https://kako-0.github.io/premio-juventude-da-luz/) ·
+[Documentação](docs/README.md)
+
+![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres-3ECF8E?logo=supabase&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/deploy-GitHub%20Pages-222?logo=github)
+
+</div>
+
+## Telas
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/img/01-inicio.webp" alt="Tela inicial com contagem regressiva" width="220"><br><sub><b>Início</b><br>contagem até o fim da votação</sub></td>
+    <td align="center"><img src="docs/img/02-votacao.webp" alt="Escolha de um indicado na categoria" width="220"><br><sub><b>Votação</b><br>uma categoria por vez</sub></td>
+    <td align="center"><img src="docs/img/03-revisao.webp" alt="Revisão da cédula antes de enviar" width="220"><br><sub><b>Revisão</b><br>confere e troca antes de enviar</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/img/04-obrigado.webp" alt="Confirmação do voto com confete" width="220"><br><sub><b>Obrigado</b><br>confete e contagem para a revelação</sub></td>
+    <td align="center"><img src="docs/img/06-vencedores-revelacao.webp" alt="Revelação do vencedor de uma categoria" width="220"><br><sub><b>Revelação</b><br>suspense e vencedor por categoria</sub></td>
+    <td align="center"><img src="docs/img/07-vencedores-resumo.webp" alt="Resumo com todos os vencedores" width="220"><br><sub><b>Resumo</b><br>todos os vencedores</sub></td>
+  </tr>
+</table>
+
+### Modo telão
+
+<img src="docs/img/08-telao.webp" alt="Modo telão revelando o vencedor de uma categoria" width="100%">
+
+Versão para projetar no encontro, controlada pelo teclado ou por um passador de slides.
+Veja os atalhos em [Apresentação dos vencedores](docs/apresentacao.md).
+
+> Os prints usam votos fictícios e mostram as iniciais no lugar das fotos.
+
+## Destaques
+
+- **Sem login e sem atrito:** cada navegador recebe um usuário anônimo do Supabase Auth.
+- **Regras no servidor:** prazo, voto único e sigilo do resultado são garantidos por funções SQL e
+  RLS, não pelo navegador. [Detalhes](docs/seguranca.md).
+- **Backend desacoplado:** as telas só conhecem a interface `VotingRepository`. Trocar o Supabase é
+  criar outra implementação. [Arquitetura](docs/arquitetura.md).
+- **Painel de testes:** em `yarn dev`, um banco local, votos falsos e "viagem no tempo" para testar
+  antes e depois do prazo. [Desenvolvimento](docs/desenvolvimento.md).
+- **Animações:** Motion para as transições e canvas-confetti nas comemorações. Respeita
+  `prefers-reduced-motion`.
 
 ## Como rodar
 
@@ -16,60 +65,14 @@ yarn dev
 Sem `.env.local`, o app roda em **modo local de teste**: os votos ficam só no navegador.
 Para usar o Supabase, copie `.env.example` para `.env.local` e preencha as duas variáveis.
 
-## Arquitetura
+## Documentação
 
-```
-src/
-  config/awards.ts        categorias, indicados, prazo  ← o que mais se edita
-  domain/types.ts         tipos do domínio (sem dependência de framework/backend)
-  data/
-    VotingRepository.ts   interface (porta) usada pelas telas
-    SupabaseVotingRepository.ts   implementação real
-    LocalVotingRepository.ts      implementação de teste (localStorage)
-    index.ts              único lugar que escolhe o backend
-  state/                  cédula em andamento + "já votou" (React Context)
-  pages/                  telas: início, votação, revisão, obrigado, vencedores
-  components/             peças visuais reutilizáveis
-  styles/theme.css        cores do tema (troque pelas da logo)
-supabase/migrations/      SQL com as regras do servidor
-```
-
-As telas só conhecem a interface `VotingRepository`. Para trocar o Supabase por outro backend, basta
-criar outra implementação e escolhê-la em `src/data/index.ts`.
-
-### Regras de segurança (garantidas pelo banco, não pelo navegador)
-
-- A tabela `votes` não pode ser lida nem gravada diretamente: o RLS está ligado e não há policies.
-- O voto entra só pela função `cast_ballot`. Ela recusa voto depois do prazo, cédula incompleta e
-  um segundo voto do mesmo usuário.
-- O resultado só sai por `get_results`, e só depois do prazo.
-- Cada navegador recebe um usuário anônimo do Supabase Auth, sem nenhuma tela de login. Uma aba
-  anônima ou outro aparelho conseguem votar de novo: é o limite de uma votação sem login.
-
-## Configurar o Supabase (uma vez)
-
-1. Crie um projeto em https://supabase.com e anote a região mais próxima (São Paulo).
-2. Abra **SQL Editor**, cole o conteúdo de `supabase/migrations/001_voting.sql` e clique em **Run**.
-3. Em **Authentication > Sign In / Providers**, ative **Allow anonymous sign-ins**.
-4. Em **Authentication > Rate Limits**, aumente o limite de **anonymous sign-ins** (o padrão é baixo
-   por IP; no encontro, várias pessoas na mesma rede Wi-Fi contam como um só IP). Sugestão: 300 por hora.
-5. Em **Project Settings > API**, copie a **URL** e a **publishable key** (ou a `anon` key).
-   As duas são públicas por natureza: a segurança está nas regras do item 2.
-
-## Publicar no GitHub Pages
-
-1. Crie um repositório no GitHub e envie o código para a branch `main`.
-2. Em **Settings > Pages > Build and deployment**, escolha **Source: GitHub Actions**.
-3. Em **Settings > Secrets and variables > Actions > Variables**, crie:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_PUBLISHABLE_KEY`
-4. Cada push na `main` publica o site em `https://<usuario>.github.io/<repositorio>/`.
-
-## Editar conteúdo
-
-- **Indicados, fotos, categorias e prazo:** `src/config/awards.ts`. Não mude um `id` depois que a
-  votação abrir. Se mudar a quantidade de categorias, atualize `expected_categories()` no SQL.
-- **Prazo:** fica em dois lugares, `src/config/awards.ts` e `voting_deadline()` no SQL. O do SQL é o
-  que vale de verdade.
-- **Cores:** `src/styles/theme.css`.
-- **Logo:** coloque o arquivo em `src/assets/` e siga o TODO em `src/config/awards.ts`.
+| | |
+| --- | --- |
+| [Arquitetura](docs/arquitetura.md) | Pastas, camadas, rotas e como trocar o backend |
+| [Segurança e regras de voto](docs/seguranca.md) | O que o banco garante e os limites conhecidos |
+| [Configurar o Supabase](docs/supabase.md) | Passo a passo para criar o banco |
+| [Publicar no GitHub Pages](docs/deploy.md) | Deploy automático a cada push na `main` |
+| [Editar conteúdo](docs/conteudo.md) | Indicados, fotos, categorias, prazo, cores e logo |
+| [Desenvolvimento e testes](docs/desenvolvimento.md) | Modo local e painel de testes |
+| [Apresentação dos vencedores](docs/apresentacao.md) | Modo celular, modo telão e atalhos |
